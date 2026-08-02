@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h1 class="h3">Painel administrativo</h1><p>Use o menu para gerenciar o acervo, os leitores e a circulação.</p>
+<div class="row g-3"><div class="col-md-4"><a class="card card-body text-decoration-none" href="{% url 'circulacao:emprestimo_novo' %}"><strong>Novo empréstimo</strong><span>Registrar a retirada de um exemplar.</span></a></div>
+<div class="col-md-4"><a class="card card-body text-decoration-none" href="{% url 'contas:leitores_lista' %}"><strong>Leitores</strong><span>Consultar e manter leitores.</span></a></div>
+<div class="col-md-4"><a class="card card-body text-decoration-none" href="{% url 'relatorios:atrasos' %}"><strong>Atrasos</strong><span>Ver pendências vencidas.</span></a></div></div>{% endblock %}

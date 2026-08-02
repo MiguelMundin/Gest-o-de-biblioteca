@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+staticfiles/
+.coverage
+.pytest_cache/
+.vscode/
+.codex-runserver.*.log

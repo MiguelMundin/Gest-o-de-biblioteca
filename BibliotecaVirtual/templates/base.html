@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sistema Web de Gestão de Biblioteca{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/print.css' %}" media="print">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary no-print">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'acervo:catalogo' %}">Gestão de Biblioteca</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+        <div id="menu" class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'acervo:catalogo' %}">Catálogo</a></li>
+                {% if eh_operador %}
+                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Cadastros</a><ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{% url 'contas:leitores_lista' %}">Leitores</a></li>
+                    {% if eh_administrador %}<li><a class="dropdown-item" href="{% url 'contas:funcionarios_lista' %}">Funcionários</a></li>{% endif %}
+                    <li><a class="dropdown-item" href="{% url 'acervo:autores_lista' %}">Autores</a></li>
+                    <li><a class="dropdown-item" href="{% url 'acervo:categorias_lista' %}">Categorias</a></li>
+                    <li><a class="dropdown-item" href="{% url 'acervo:livros_lista' %}">Livros</a></li>
+                    <li><a class="dropdown-item" href="{% url 'acervo:exemplares_lista' %}">Exemplares</a></li>
+                </ul></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'circulacao:emprestimos_lista' %}">Circulação</a></li>
+                <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Relatórios</a><ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{% url 'relatorios:livros' %}">Livros</a></li><li><a class="dropdown-item" href="{% url 'relatorios:exemplares' %}">Exemplares</a></li>
+                    <li><a class="dropdown-item" href="{% url 'relatorios:funcionarios' %}">Funcionários</a></li><li><a class="dropdown-item" href="{% url 'relatorios:leitores' %}">Leitores</a></li>
+                    <li><a class="dropdown-item" href="{% url 'relatorios:emprestimos' %}">Empréstimos ativos</a></li><li><a class="dropdown-item" href="{% url 'relatorios:atrasos' %}">Atrasos</a></li>
+                </ul></li>
+                {% elif eh_leitor %}<li class="nav-item"><a class="nav-link" href="{% url 'circulacao:area_leitor' %}">Minha área</a></li>{% endif %}
+            </ul>
+            <ul class="navbar-nav">
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'contas:alterar_senha' %}">{{ user.nome_completo }}</a></li>
+                <li class="nav-item"><form method="post" action="{% url 'contas:logout' %}">{% csrf_token %}<button class="btn btn-link nav-link" type="submit">Sair</button></form></li>
+                {% else %}<li class="nav-item"><a class="nav-link" href="{% url 'contas:login' %}">Entrar</a></li>{% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+<main class="container py-4">
+    {% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show no-print">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="border-top py-3 text-center text-muted no-print">Projeto de TCC — Sistema Web de Gestão de Biblioteca</footer>
+<script src="{% static 'vendor/jquery.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/site.js' %}"></script>
+</body>
+</html>

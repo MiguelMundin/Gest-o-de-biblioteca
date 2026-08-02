@@ -1,0 +1,5 @@
+body { background: #f7f8fa; }
+main { min-height: calc(100vh - 130px); }
+.card { border: 0; }
+.table { background: white; }
+.errorlist { color: #b02a37; margin-bottom: .4rem; }

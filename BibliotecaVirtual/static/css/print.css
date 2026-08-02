@@ -1,0 +1,5 @@
+@page { margin: 1.5cm; }
+.no-print, nav, footer, form { display: none !important; }
+body, main, .table { background: white !important; color: black !important; }
+main.container { max-width: none; padding: 0 !important; }
+.table { font-size: 11pt; }
